@@ -7,7 +7,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.core.config import settings
 from app.core.db import create_db_and_tables
-from app.routers import auth, catalogos, remitos, turnos, usuarios
+from app.routers import auth, catalogos, remitos, reportes, stock, turnos, usuarios
 
 
 @asynccontextmanager
@@ -54,6 +54,8 @@ app.include_router(catalogos.choferes)
 app.include_router(catalogos.camiones)
 app.include_router(turnos.router)
 app.include_router(remitos.router)
+app.include_router(stock.router)
+app.include_router(reportes.router)
 
 
 @app.get("/health", tags=["Sistema"])
