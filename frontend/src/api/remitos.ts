@@ -16,3 +16,7 @@ export function listarRemitos(filtros: FiltrosRemitos = {}) {
   const consulta = parametros.toString()
   return apiFetch<Page<Remito>>(`/remitos${consulta ? `?${consulta}` : ''}`)
 }
+
+export function obtenerRemito(id: number) {
+  return apiFetch<Remito>(`/remitos/${id}`)
+}

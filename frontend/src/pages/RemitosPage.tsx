@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
 
+import { Link } from 'react-router-dom'
+
 import { listarRemitos } from '../api/remitos'
 
 import EstadoBadge from '../components/EstadoBadge'
 
-function formatearFecha(texto: string) {
-  return new Date(texto).toLocaleString('es-AR')
-}
+import { formatearFecha } from '../formato'
 
 export default function RemitosPage() {
   const { data, isPending, isError, error } = useQuery({
@@ -53,8 +53,13 @@ export default function RemitosPage() {
             <tbody>
               {data.items.map((remito) => (
                 <tr key={remito.id} className="border-b border-slate-100">
-                  <td className="py-2 pr-4 font-medium">
-                    {remito.numero_remito}
+                    <td className="py-2 pr-4 font-medium">
+                    <Link
+                      to={`/remitos/${remito.id}`}
+                      className="text-blue-700 hover:underline"
+                    >
+                      {remito.numero_remito}
+                    </Link>
                   </td>
                   <td className="py-2 pr-4 capitalize">{remito.tipo}</td>
                   <td className="py-2 pr-4">
