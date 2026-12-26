@@ -4,6 +4,7 @@ import Layout from './components/Layout'
 import RutaProtegida from './components/RutaProtegida'
 import InicioPage from './pages/InicioPage'
 import LoginPage from './pages/LoginPage'
+import RemitosPage from './pages/RemitosPage'
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
       <Route element={<RutaProtegida />}>
         <Route element={<Layout />}>
           <Route path="/" element={<InicioPage />} />
+          <Route path="/remitos" element={<RemitosPage />} />
         </Route>
       </Route>
 

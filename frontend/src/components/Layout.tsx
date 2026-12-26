@@ -1,7 +1,16 @@
-import { Outlet } from 'react-router-dom'
+import { NavLink, Outlet } from 'react-router-dom'
 
 import { NOMBRE_ROL } from '../roles'
 import { useAuth } from '../store/auth'
+
+const ENLACES = [
+  { ruta: '/', texto: 'Inicio' },
+  { ruta: '/remitos', texto: 'Remitos' },
+]
+
+function claseEnlace({ isActive }: { isActive: boolean }) {
+  return `rounded px-3 py-1 ${isActive ? 'bg-white/25' : 'hover:bg-white/15'}`
+}
 
 export default function Layout() {
   const usuario = useAuth((estado) => estado.usuario)
@@ -10,7 +19,22 @@ export default function Layout() {
   return (
     <div className="min-h-screen bg-slate-100">
       <header className="flex items-center justify-between bg-blue-800 px-6 py-3 text-white">
-        <span className="font-bold">Gestión de Turnos de Camiones</span>
+        <div className="flex items-center gap-6">
+          <span className="font-bold">Gestión de Turnos de Camiones</span>
+          <nav className="flex gap-2 text-sm">
+            {ENLACES.map((enlace) => (
+              <NavLink
+                key={enlace.ruta}
+                to={enlace.ruta}
+                end
+                className={claseEnlace}
+              >
+                {enlace.texto}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+
         {usuario && (
           <div className="flex items-center gap-4 text-sm">
             <span>

@@ -24,3 +24,75 @@ export interface Page<T> {
   total: number
   items: T[]
 }
+
+export interface Camion {
+  id: number
+  patente: string
+}
+
+export interface Chofer {
+  id: number
+  nombre: string
+  dni: string
+  telefono: string | null
+}
+
+export interface Producto {
+  id: number
+  codigo: string
+  nombre: string
+  tipo: string | null
+  requiere_prueba_fisica: boolean
+}
+
+export interface RemitoItem {
+  id: number
+  producto_id: number
+  cantidad: number
+  unidad: string
+  numero_lote: string | null
+  producto: Producto | null
+}
+
+export type EstadoValidacion = 'pendiente' | 'aprobado' | 'rechazado'
+
+export interface Validacion {
+  id: number
+  usuario_id: number | null
+  estado: EstadoValidacion
+  motivo_rechazo: string | null
+  resultado_prueba_fisica: string | null
+  fecha_inicio: string
+  fecha_resolucion: string | null
+}
+
+export interface Remito {
+  id: number
+  turno_id: number | null
+  tipo: string
+  numero_remito: string
+  fecha: string
+  numero_precinto: string | null
+  deposito_id: number | null
+  estado_general: EstadoRemito
+  ingresado_en: string | null
+  descargado_en: string | null
+  egresado_en: string | null
+  camion: Camion | null
+  chofer: Chofer | null
+  items: RemitoItem[]
+  validaciones: Validacion[]
+}
+
+export type TipoRemito = 'entrada' | 'salida'
+
+export type EstadoRemito =
+  | 'en_estudio_calidad'
+  | 'aprobado_calidad'
+  | 'esperando_lugar'
+  | 'listo_para_ingreso'
+  | 'ingresado'
+  | 'descargado'
+  | 'rechazado'
+  | 'preparado'
+  | 'egresado'
