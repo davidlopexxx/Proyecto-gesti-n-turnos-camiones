@@ -1,5 +1,5 @@
 import type { Page, Remito } from '../types'
-import { apiFetch } from './client'
+import { apiFetch, apiJson } from './client'
 
 export interface FiltrosRemitos {
   tipo?: string
@@ -19,4 +19,14 @@ export function listarRemitos(filtros: FiltrosRemitos = {}) {
 
 export function obtenerRemito(id: number) {
   return apiFetch<Remito>(`/remitos/${id}`)
+}
+
+export interface DecisionCalidad {
+  estado: 'aprobado' | 'rechazado'
+  motivo_rechazo?: string
+  resultado_prueba_fisica?: 'aprobado' | 'rechazado'
+}
+
+export function resolverValidacion(id: number, decision: DecisionCalidad) {
+  return apiJson<Remito>(`/remitos/${id}/validacion`, decision)
 }

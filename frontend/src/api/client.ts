@@ -50,3 +50,15 @@ export async function apiFetch<T>(
   if (respuesta.status === 204) return undefined as T
   return respuesta.json() as Promise<T>
 }
+
+export function apiJson<T>(
+  ruta: string,
+  cuerpo: unknown,
+  metodo: 'POST' | 'PUT' | 'PATCH' = 'POST',
+) {
+  return apiFetch<T>(ruta, {
+    method: metodo,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(cuerpo),
+  })
+}

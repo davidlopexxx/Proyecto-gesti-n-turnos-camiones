@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 
 import { obtenerRemito } from '../api/remitos'
 import EstadoBadge from '../components/EstadoBadge'
+import PanelCalidad from '../components/PanelCalidad'
 import { formatearFecha } from '../formato'
 
 function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
@@ -72,6 +73,8 @@ export default function RemitoDetallePage() {
           <Dato etiqueta="Egresó" valor={formatearFecha(remito.egresado_en)} />
         </dl>
       </section>
+
+        <PanelCalidad remito={remito} />
 
       <section className="rounded-lg bg-white p-6 shadow">
         <h2 className="mb-3 text-lg font-bold text-slate-800">Productos</h2>
