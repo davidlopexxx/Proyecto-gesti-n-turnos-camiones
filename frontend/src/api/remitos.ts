@@ -30,3 +30,19 @@ export interface DecisionCalidad {
 export function resolverValidacion(id: number, decision: DecisionCalidad) {
   return apiJson<Remito>(`/remitos/${id}/validacion`, decision)
 }
+
+export function asignarDeposito(id: number, depositoId: number) {
+  return apiJson<Remito>(`/remitos/${id}/asignar-deposito`, {
+    deposito_id: depositoId,
+  })
+}
+
+export function marcarEspera(id: number, detalle?: string) {
+  return apiJson<Remito>(`/remitos/${id}/marcar-espera`, { detalle })
+}
+
+export function confirmarDescarga(id: number) {
+  return apiFetch<Remito>(`/remitos/${id}/confirmar-descarga`, {
+    method: 'POST',
+  })
+}

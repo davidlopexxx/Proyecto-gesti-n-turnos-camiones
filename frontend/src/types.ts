@@ -96,3 +96,13 @@ export type EstadoRemito =
   | 'rechazado'
   | 'preparado'
   | 'egresado'
+
+  
+export type TipoDeposito = 'insumos' | 'expedicion'
+
+export interface Deposito {
+  id: number
+  nombre: string
+  tipo: TipoDeposito
+  lugar_disponible: boolean
+}
