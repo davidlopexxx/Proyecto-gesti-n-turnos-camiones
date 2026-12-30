@@ -1,14 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
-
 import { Link } from 'react-router-dom'
 
 import { listarRemitos } from '../api/remitos'
-
 import EstadoBadge from '../components/EstadoBadge'
-
 import { formatearFecha } from '../formato'
+import { useAuth } from '../store/auth'
 
 export default function RemitosPage() {
+  const rol = useAuth((estado) => estado.usuario?.rol)
   const { data, isPending, isError, error } = useQuery({
     queryKey: ['remitos'],
     queryFn: () => listarRemitos(),
@@ -28,14 +27,24 @@ export default function RemitosPage() {
 
   return (
     <section className="rounded-lg bg-white p-6 shadow">
-      <h1 className="mb-4 text-2xl font-bold text-slate-800">
-        Remitos{' '}
-        <span className="text-base font-normal text-slate-500">
-          ({data.total})
-        </span>
-      </h1>
+            <div className="mb-4 flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-slate-800">
+          Remitos{' '}
+          <span className="text-base font-normal text-slate-500">
+            ({data.total})
+          </span>
+        </h1>
+        {rol === 'deposito_expedicion' && (
+          <Link
+            to="/remitos/nueva-salida"
+            className="rounded bg-blue-700 px-4 py-2 text-sm text-white"
+          >
+            Nuevo remito de salida
+          </Link>
+        )}
+      </div>
 
-      {data.items.length === 0 ? (
+            {data.items.length === 0 ? (
         <p className="text-slate-500">No hay remitos para mostrar.</p>
       ) : (
         <div className="overflow-x-auto">
@@ -53,7 +62,7 @@ export default function RemitosPage() {
             <tbody>
               {data.items.map((remito) => (
                 <tr key={remito.id} className="border-b border-slate-100">
-                    <td className="py-2 pr-4 font-medium">
+                  <td className="py-2 pr-4 font-medium">
                     <Link
                       to={`/remitos/${remito.id}`}
                       className="text-blue-700 hover:underline"
@@ -63,7 +72,7 @@ export default function RemitosPage() {
                   </td>
                   <td className="py-2 pr-4 capitalize">{remito.tipo}</td>
                   <td className="py-2 pr-4">
-                  <EstadoBadge estado={remito.estado_general} />
+                    <EstadoBadge estado={remito.estado_general} />
                   </td>
                   <td className="py-2 pr-4">{remito.camion?.patente ?? '-'}</td>
                   <td className="py-2 pr-4">{remito.chofer?.nombre ?? '-'}</td>

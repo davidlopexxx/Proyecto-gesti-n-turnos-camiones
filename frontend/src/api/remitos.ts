@@ -58,3 +58,21 @@ export function registrarEgreso(id: number, numeroPrecinto: string) {
     numero_precinto: numeroPrecinto,
   })
 }
+
+export interface ItemSalidaNuevo {
+  producto_id: number
+  cantidad: number
+}
+
+export interface SalidaNueva {
+  numero_precinto: string
+  deposito_id: number
+  patente: string
+  chofer_dni: string
+  chofer_nombre: string
+  items: ItemSalidaNuevo[]
+}
+
+export function crearSalida(salida: SalidaNueva) {
+  return apiJson<Remito>('/remitos/salida', salida)
+}
