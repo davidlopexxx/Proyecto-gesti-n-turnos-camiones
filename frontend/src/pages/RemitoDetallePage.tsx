@@ -5,7 +5,9 @@ import { obtenerRemito } from '../api/remitos'
 import EstadoBadge from '../components/EstadoBadge'
 import PanelCalidad from '../components/PanelCalidad'
 import PanelDeposito from '../components/PanelDeposito'
+import PanelGuardia from '../components/PanelGuardia'
 import { formatearFecha } from '../formato'
+import type { Remito } from '../types'
 
 function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
   return (
@@ -14,6 +16,14 @@ function Dato({ etiqueta, valor }: { etiqueta: string; valor: string }) {
       <dd className="font-medium text-slate-800">{valor}</dd>
     </div>
   )
+}
+
+
+function textoPrecinto(remito: Remito): string {
+  if (remito.tipo === 'entrada') {
+    return '-'
+  }
+  return remito.numero_precinto ?? 'Oculto (control a ciegas)'
 }
 
 export default function RemitoDetallePage() {
@@ -65,7 +75,7 @@ export default function RemitoDetallePage() {
           <Dato etiqueta="Patente" valor={remito.camion?.patente ?? '-'} />
           <Dato etiqueta="Chofer" valor={remito.chofer?.nombre ?? '-'} />
           <Dato etiqueta="DNI del chofer" valor={remito.chofer?.dni ?? '-'} />
-          <Dato etiqueta="Precinto" valor={remito.numero_precinto ?? '-'} />
+          <Dato etiqueta="Precinto" valor={textoPrecinto(remito)} />
           <Dato etiqueta="Ingresó" valor={formatearFecha(remito.ingresado_en)} />
           <Dato
             etiqueta="Descargó"
@@ -77,6 +87,7 @@ export default function RemitoDetallePage() {
 
         <PanelCalidad remito={remito} />
         <PanelDeposito remito={remito} />
+        <PanelGuardia remito={remito} />
 
       <section className="rounded-lg bg-white p-6 shadow">
         <h2 className="mb-3 text-lg font-bold text-slate-800">Productos</h2>

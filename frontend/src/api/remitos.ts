@@ -46,3 +46,15 @@ export function confirmarDescarga(id: number) {
     method: 'POST',
   })
 }
+
+export function autorizarIngreso(id: number) {
+  return apiFetch<Remito>(`/remitos/${id}/autorizar-ingreso`, {
+    method: 'POST',
+  })
+}
+
+export function registrarEgreso(id: number, numeroPrecinto: string) {
+  return apiJson<Remito>(`/remitos/${id}/egreso`, {
+    numero_precinto: numeroPrecinto,
+  })
+}

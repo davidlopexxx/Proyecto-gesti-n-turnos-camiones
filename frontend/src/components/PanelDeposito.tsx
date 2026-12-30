@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 
 import { listarDepositos } from '../api/catalogos'
@@ -7,12 +7,12 @@ import {
   confirmarDescarga,
   marcarEspera,
 } from '../api/remitos'
+import { useAccionRemito } from '../hooks/useAccionRemito'
 import { useAuth } from '../store/auth'
 import type { Remito } from '../types'
 
 export default function PanelDeposito({ remito }: { remito: Remito }) {
   const rol = useAuth((estado) => estado.usuario?.rol)
-  const clienteConsultas = useQueryClient()
   const [depositoId, setDepositoId] = useState('')
   const [detalle, setDetalle] = useState('')
 
@@ -30,15 +30,7 @@ export default function PanelDeposito({ remito }: { remito: Remito }) {
     enabled: corresponde && puedeAsignar,
   })
 
-  const accion = useMutation({
-    mutationFn: (pedido: () => Promise<unknown>) => pedido(),
-    onSuccess: async () => {
-      await clienteConsultas.invalidateQueries({
-        queryKey: ['remito', remito.id],
-      })
-      await clienteConsultas.invalidateQueries({ queryKey: ['remitos'] })
-    },
-  })
+    const accion = useAccionRemito(remito.id)
 
   if (!corresponde) return null
 
