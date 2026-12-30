@@ -6,7 +6,7 @@ from sqlmodel import select
 
 from app.deps import CurrentUser, SessionDep, require_roles
 from app.enums import Rol
-from app.models import Camion, Chofer, Deposito, Producto, Proveedor
+from app.models import Camion, Chofer, Deposito, Producto, Proveedor, Usuario
 from app.schemas import (
     CamionCreate,
     CamionPublic,
@@ -30,6 +30,14 @@ Limit = Annotated[int, Query(ge=1, le=200)]
 
 solo_analista = Depends(require_roles(Rol.analista_insumos))
 analista_o_guardia = Depends(require_roles(Rol.analista_insumos, Rol.guardia))
+OperadorDeDeposito = Annotated[
+    Usuario,
+    Depends(
+        require_roles(
+            Rol.deposito_insumos, Rol.deposito_expedicion, Rol.analista_insumos
+        )
+    ),
+]
 
 
 def _get_or_404(session, modelo, id_: int, nombre: str):
@@ -112,8 +120,8 @@ def obtener_producto(id_: int, _: CurrentUser, session: SessionDep):
 def actualizar_producto(id_: int, data: ProductoUpdate, session: SessionDep):
     obj = _get_or_404(session, Producto, id_, "Producto")
     cambios = data.model_dump(exclude_unset=True)
-    if "codigo" in cambios and cambios["codigo"]:
-        cambios["codigo"] = cambios["codigo"].strip().upper()
+    if cambios.get("codigo"):
+     cambios["codigo"] = cambios["codigo"].strip().upper()
     obj.sqlmodel_update(cambios)
     return _guardar(session, obj)
 
@@ -158,7 +166,7 @@ def cambiar_lugar_disponible(
     id_: int,
     data: DepositoLugar,
     session: SessionDep,
-    user=Depends(require_roles(Rol.deposito_insumos, Rol.deposito_expedicion, Rol.analista_insumos)),
+    user: OperadorDeDeposito,
 ):
     """Cada depósito informa si tiene lugar: es lo que habilita (o frena) la entrada de camiones."""
     obj = _get_or_404(session, Deposito, id_, "Depósito")
