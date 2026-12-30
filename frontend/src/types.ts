@@ -106,3 +106,12 @@ export interface Deposito {
   tipo: TipoDeposito
   lugar_disponible: boolean
 }
+
+export interface StockItem {
+  producto_id: number
+  producto_codigo: string
+  producto_nombre: string
+  deposito_id: number
+  deposito_nombre: string
+  cantidad: number
+}

@@ -7,6 +7,7 @@ import LoginPage from './pages/LoginPage'
 import NuevaSalidaPage from './pages/NuevaSalidaPage'
 import RemitoDetallePage from './pages/RemitoDetallePage'
 import RemitosPage from './pages/RemitosPage'
+import StockPage from './pages/StockPage'
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/remitos" element={<RemitosPage />} />
           <Route path="/remitos/nueva-salida" element={<NuevaSalidaPage />} />
           <Route path="/remitos/:id" element={<RemitoDetallePage />} />
+          <Route path="/stock" element={<StockPage />} />
         </Route>
       </Route>
 

@@ -6,6 +6,7 @@ import { useAuth } from '../store/auth'
 const ENLACES = [
   { ruta: '/', texto: 'Inicio' },
   { ruta: '/remitos', texto: 'Remitos' },
+  { ruta: '/stock', texto: 'Stock' },
 ]
 
 function claseEnlace({ isActive }: { isActive: boolean }) {
