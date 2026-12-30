@@ -1,7 +1,16 @@
 from datetime import datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile
+from fastapi import (
+    APIRouter,
+    Depends,
+    File,
+    Form,
+    HTTPException,
+    Query,
+    Response,
+    UploadFile,
+)
 from sqlalchemy import func
 from sqlalchemy.orm import defer, selectinload
 from sqlmodel import select
@@ -9,7 +18,14 @@ from sqlmodel import select
 from app.core.config import settings
 from app.deps import CurrentUser, SessionDep, require_roles
 from app.enums import EstadoRemito, Rol, TipoRemito
-from app.models import Camion, DocumentoRemito, HistorialRemito, Remito, RemitoItem, Usuario
+from app.models import (
+    Camion,
+    DocumentoRemito,
+    HistorialRemito,
+    Remito,
+    RemitoItem,
+    Usuario,
+)
 from app.schemas import (
     AsignarDeposito,
     DocumentoPublic,
@@ -32,10 +48,18 @@ DepInsumos = Annotated[Usuario, Depends(require_roles(Rol.deposito_insumos))]
 DepExpedicion = Annotated[Usuario, Depends(require_roles(Rol.deposito_expedicion))]
 
 
+def _publico(remito: Remito, user: Usuario) -> RemitoPublic:
+    """Arma la respuesta; si a quien consulta no le corresponde, le saca el precinto."""
+    publico = RemitoPublic.model_validate(remito)
+    if not svc.puede_ver_precinto(remito, user):
+        publico = publico.model_copy(update={"numero_precinto": None})
+    return publico
+
+
 # ----------------------------------------------------------------- consulta
 @router.get("", response_model=Page[RemitoPublic])
 def listar_remitos(
-    _: CurrentUser,
+    user: CurrentUser,
     session: SessionDep,
     tipo: TipoRemito | None = None,
     estado_general: EstadoRemito | None = None,
@@ -82,13 +106,13 @@ def listar_remitos(
         .limit(limit)
     ).all()
     return Page[RemitoPublic](
-        total=int(total), items=[RemitoPublic.model_validate(r) for r in items]
+        total=int(total), items=[_publico(r, user) for r in items]
     )
 
 
 @router.get("/{remito_id}", response_model=RemitoPublic)
-def obtener_remito(remito_id: int, _: CurrentUser, session: SessionDep):
-    return svc.cargar_remito(session, remito_id)
+def obtener_remito(remito_id: int, user: CurrentUser, session: SessionDep):
+    return _publico(svc.cargar_remito(session, remito_id), user)
 
 
 @router.get("/{remito_id}/historial", response_model=list[HistorialPublic])

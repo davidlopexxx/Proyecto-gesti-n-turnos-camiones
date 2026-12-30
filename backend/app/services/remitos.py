@@ -17,6 +17,7 @@ from app.enums import (
     EstadoTurno,
     EstadoValidacion,
     ResultadoPrueba,
+    Rol,
     TipoDeposito,
     TipoMovimiento,
     TipoRemito,
@@ -54,6 +55,13 @@ TRANSICIONES: dict[E, set[E]] = {
 # ------------------------------------------------------------------ helpers
 def _norm_precinto(valor: str) -> str:
     return valor.strip().upper().replace(" ", "")
+
+
+def puede_ver_precinto(remito: Remito, usuario: Usuario) -> bool:
+    """Control a ciegas: la Guardia no ve el precinto esperado hasta que el camión salió."""
+    if Rol(usuario.rol) != Rol.guardia:
+        return True
+    return remito.tipo != TipoRemito.salida.value or remito.estado_general == E.egresado.value
 
 
 def cargar_remito(session: Session, remito_id: int, tipo: TipoRemito | None = None) -> Remito:
@@ -415,7 +423,7 @@ def crear_salida(session: Session, data: RemitoSalidaCreate, usuario: Usuario) -
             usuario_id=usuario.id,
             estado_anterior=None,
             estado_nuevo=E.preparado.value,
-            detalle=f"Remito de salida generado; precinto {precinto} colocado",
+            detalle="Remito de salida generado; precinto colocado",
         )
     )
     session.commit()
@@ -434,7 +442,7 @@ def registrar_egreso(session: Session, remito_id: int, precinto_leido: str, usua
             session,
             remito,
             usuario,
-            f"EGRESO BLOQUEADO: precinto leído '{leido}' no coincide con el del remito '{esperado}'",
+            f"EGRESO BLOQUEADO: el precinto leído '{leido}' no coincide con el del remito",
         )
         session.commit()
         raise HTTPException(409, "El precinto no coincide con el del remito: el camión no puede salir")
