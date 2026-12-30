@@ -1,9 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useState, type SubmitEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { listarDepositos, listarProductos } from '../api/catalogos'
 import { crearSalida } from '../api/remitos'
+import Campo from '../components/Campo'
+import { ESTILO_CAMPO } from '../estilos'
 import { useAuth } from '../store/auth'
 
 interface LineaForm {
@@ -12,16 +14,7 @@ interface LineaForm {
 }
 
 const LINEA_VACIA: LineaForm = { productoId: '', cantidad: '' }
-const ESTILO_CAMPO = 'w-full rounded border border-slate-300 px-3 py-2 text-sm'
 
-function Campo({ etiqueta, children }: { etiqueta: string; children: ReactNode }) {
-  return (
-    <label className="block text-sm">
-      <span className="mb-1 block text-slate-600">{etiqueta}</span>
-      {children}
-    </label>
-  )
-}
 
 export default function NuevaSalidaPage() {
   const rol = useAuth((estado) => estado.usuario?.rol)
@@ -76,7 +69,7 @@ export default function NuevaSalidaPage() {
     setLineas(lineas.filter((_, i) => i !== indice))
   }
 
-  function enviar(evento: FormEvent) {
+    function enviar(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault()
     crear.mutate({
       numero_precinto: precinto.trim(),
