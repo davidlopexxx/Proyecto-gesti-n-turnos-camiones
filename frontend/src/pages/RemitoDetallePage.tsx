@@ -5,6 +5,7 @@ import { obtenerRemito } from '../api/remitos'
 import EstadoBadge from '../components/EstadoBadge'
 import PanelCalidad from '../components/PanelCalidad'
 import PanelDeposito from '../components/PanelDeposito'
+import PanelDocumentos from '../components/PanelDocumentos'
 import PanelGuardia from '../components/PanelGuardia'
 import { formatearFecha } from '../formato'
 import type { Remito } from '../types'
@@ -146,6 +147,8 @@ export default function RemitoDetallePage() {
           </ul>
         </section>
       )}
+      
+      <PanelDocumentos remitoId={remito.id} />
     </div>
   )
 }

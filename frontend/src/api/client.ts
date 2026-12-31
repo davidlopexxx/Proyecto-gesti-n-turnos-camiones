@@ -24,16 +24,16 @@ async function leerMensaje(respuesta: Response): Promise<string> {
   return `Error ${respuesta.status}`
 }
 
-export async function apiFetch<T>(
+async function pedir(
   ruta: string,
   opciones: RequestInit = {},
-): Promise<T> {
+): Promise<Response> {
   const { token, cerrarSesion } = useAuth.getState()
 
   const headers = new Headers(opciones.headers)
   if (token) headers.set('Authorization', `Bearer ${token}`)
 
-    let respuesta: Response
+  let respuesta: Response
   try {
     respuesta = await fetch(`${API_URL}${ruta}`, { ...opciones, headers })
   } catch {
@@ -47,8 +47,21 @@ export async function apiFetch<T>(
     if (respuesta.status === 401 && token) cerrarSesion()
     throw new ErrorApi(respuesta.status, await leerMensaje(respuesta))
   }
+  return respuesta
+}
+
+export async function apiFetch<T>(
+  ruta: string,
+  opciones: RequestInit = {},
+): Promise<T> {
+  const respuesta = await pedir(ruta, opciones)
   if (respuesta.status === 204) return undefined as T
   return respuesta.json() as Promise<T>
+}
+
+export async function apiBlob(ruta: string): Promise<Blob> {
+  const respuesta = await pedir(ruta)
+  return respuesta.blob()
 }
 
 export function apiJson<T>(

@@ -115,3 +115,14 @@ export interface StockItem {
   deposito_nombre: string
   cantidad: number
 }
+
+export interface DocumentoRemito {
+  id: number
+  remito_id: number
+  nombre_archivo: string
+  content_type: string
+  tamano: number
+  descripcion: string | null
+  subido_por: number | null
+  creado_en: string
+}
