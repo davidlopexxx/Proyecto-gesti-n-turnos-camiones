@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 
 import { listarStock } from '../api/stock'
 import FormularioAjuste from '../components/FormularioAjuste'
+import PanelLugar from '../components/PanelLugar'
 import TablaMovimientos from '../components/TablaMovimientos'
 
 export default function StockPage() {
@@ -63,6 +64,7 @@ export default function StockPage() {
       </section>
 
       <FormularioAjuste />
+      <PanelLugar />
       <TablaMovimientos />
     </div>
   )
