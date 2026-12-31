@@ -2,12 +2,20 @@ import { NavLink, Outlet } from 'react-router-dom'
 
 import { NOMBRE_ROL } from '../roles'
 import { useAuth } from '../store/auth'
+import type { Rol } from '../types'
 
-const ENLACES = [
+interface Enlace {
+  ruta: string
+  texto: string
+  roles?: Rol[]
+}
+
+const ENLACES: Enlace[] = [
   { ruta: '/', texto: 'Inicio' },
   { ruta: '/remitos', texto: 'Remitos' },
   { ruta: '/turnos', texto: 'Turnos' },
   { ruta: '/stock', texto: 'Stock' },
+  { ruta: '/reportes', texto: 'Reportes', roles: ['analista_insumos'] },
 ]
 
 function claseEnlace({ isActive }: { isActive: boolean }) {
@@ -17,6 +25,10 @@ function claseEnlace({ isActive }: { isActive: boolean }) {
 export default function Layout() {
   const usuario = useAuth((estado) => estado.usuario)
   const cerrarSesion = useAuth((estado) => estado.cerrarSesion)
+  const enlacesVisibles = ENLACES.filter(
+    (enlace) =>
+      !enlace.roles || (usuario !== null && enlace.roles.includes(usuario.rol)),
+  )
 
   return (
     <div className="min-h-screen bg-slate-100">
@@ -24,7 +36,7 @@ export default function Layout() {
         <div className="flex items-center gap-6">
           <span className="font-bold">Gestión de Turnos de Camiones</span>
           <nav className="flex gap-2 text-sm">
-            {ENLACES.map((enlace) => (
+            {enlacesVisibles.map((enlace) => (
               <NavLink
                 key={enlace.ruta}
                 to={enlace.ruta}

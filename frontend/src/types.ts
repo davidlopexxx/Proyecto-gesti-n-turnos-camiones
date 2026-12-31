@@ -170,3 +170,27 @@ export interface Turno {
   producto: Producto | null
   proveedor: Proveedor | null
 }
+
+export interface ResumenReporte {
+  remitos_por_estado: Record<string, number>
+  total_entradas: number
+  total_salidas: number
+  camiones_esperando: number
+  camiones_sin_lugar: number
+  tiempo_promedio_calidad_min: number | null
+  tiempo_promedio_llegada_a_ingreso_min: number | null
+  tiempo_promedio_ingreso_a_descarga_min: number | null
+  validaciones_resueltas: number
+  tasa_rechazo_pct: number | null
+  rechazos_por_proveedor: Record<string, number>
+  motivos_rechazo: Record<string, number>
+}
+
+export interface FilaConciliacion {
+  producto_id: number
+  producto_codigo: string
+  producto_nombre: string
+  recibido: number
+  despachado: number
+  diferencia: number
+}

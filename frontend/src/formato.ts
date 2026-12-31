@@ -23,3 +23,9 @@ export function formatearDia(texto: string) {
   const [anio, mes, dia] = texto.split('-')
   return `${dia}/${mes}/${anio}`
 }
+
+export function formatearMinutos(minutos: number | null) {
+  if (minutos === null) return '-'
+  if (minutos < 60) return `${Math.round(minutos)} min`
+  return `${(minutos / 60).toFixed(1)} h`
+}
