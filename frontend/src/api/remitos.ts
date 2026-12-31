@@ -85,6 +85,7 @@ export interface ItemEntradaNuevo {
 }
 
 export interface EntradaNueva {
+  turno_id?: number
   numero_remito: string
   patente: string
   chofer_dni: string

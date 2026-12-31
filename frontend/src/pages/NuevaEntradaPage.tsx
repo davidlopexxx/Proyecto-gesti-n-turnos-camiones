@@ -4,8 +4,10 @@ import { useNavigate } from 'react-router-dom'
 
 import { listarProductos } from '../api/catalogos'
 import { crearEntrada } from '../api/remitos'
+import { listarTurnos } from '../api/turnos'
 import Campo from '../components/Campo'
 import { ESTILO_CAMPO } from '../estilos'
+import { formatearDia } from '../formato'
 import { useLineas } from '../hooks/useLineas'
 import { useAuth } from '../store/auth'
 
@@ -29,6 +31,7 @@ export default function NuevaEntradaPage() {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
 
+  const [turnoId, setTurnoId] = useState('')
   const [numeroRemito, setNumeroRemito] = useState('')
   const [patente, setPatente] = useState('')
   const [choferNombre, setChoferNombre] = useState('')
@@ -41,10 +44,16 @@ export default function NuevaEntradaPage() {
     queryFn: listarProductos,
   })
 
+  const turnos = useQuery({
+    queryKey: ['turnos', 'pendientes-sin-remito'],
+    queryFn: () => listarTurnos({ estado: 'pendiente', sin_remito: true }),
+  })
+
   const crear = useMutation({
     mutationFn: crearEntrada,
     onSuccess: (remito) => {
       queryClient.invalidateQueries({ queryKey: ['remitos'] })
+      queryClient.invalidateQueries({ queryKey: ['turnos'] })
       navigate(`/remitos/${remito.id}`)
     },
   })
@@ -72,6 +81,7 @@ export default function NuevaEntradaPage() {
   function enviar(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault()
     crear.mutate({
+      turno_id: turnoId ? Number(turnoId) : undefined,
       numero_remito: numeroRemito.trim(),
       patente: patente.trim().toUpperCase(),
       chofer_dni: choferDni.trim(),
@@ -93,6 +103,21 @@ export default function NuevaEntradaPage() {
       </h1>
 
       <section className="grid gap-4 rounded-lg bg-white p-6 shadow md:grid-cols-2">
+                <Campo etiqueta="Turno programado (opcional)">
+          <select
+            value={turnoId}
+            onChange={(e) => setTurnoId(e.target.value)}
+            className={ESTILO_CAMPO}
+          >
+            <option value="">Sin turno</option>
+            {(turnos.data ?? []).map((turno) => (
+              <option key={turno.id} value={turno.id}>
+                {formatearDia(turno.fecha_estimada)} ·{' '}
+                {turno.producto?.nombre ?? `Producto ${turno.producto_id}`}
+              </option>
+            ))}
+          </select>
+        </Campo>
         <Campo etiqueta="Número de remito del proveedor">
           <input
             value={numeroRemito}
