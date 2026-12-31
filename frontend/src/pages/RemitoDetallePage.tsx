@@ -7,6 +7,7 @@ import PanelCalidad from '../components/PanelCalidad'
 import PanelDeposito from '../components/PanelDeposito'
 import PanelDocumentos from '../components/PanelDocumentos'
 import PanelGuardia from '../components/PanelGuardia'
+import PanelHistorial from '../components/PanelHistorial'
 import { formatearFecha } from '../formato'
 import type { Remito } from '../types'
 
@@ -149,6 +150,7 @@ export default function RemitoDetallePage() {
       )}
       
       <PanelDocumentos remitoId={remito.id} />
+      <PanelHistorial remitoId={remito.id} />
     </div>
   )
 }

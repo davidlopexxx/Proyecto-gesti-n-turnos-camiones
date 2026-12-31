@@ -1,4 +1,4 @@
-import type { Page, Remito } from '../types'
+import type { EventoHistorial, Page, Remito } from '../types'
 import { apiFetch, apiJson } from './client'
 
 export interface FiltrosRemitos {
@@ -95,4 +95,8 @@ export interface EntradaNueva {
 
 export function crearEntrada(entrada: EntradaNueva) {
   return apiJson<Remito>('/remitos/entrada', entrada)
+}
+
+export function listarHistorial(id: number) {
+  return apiFetch<EventoHistorial[]>(`/remitos/${id}/historial`)
 }

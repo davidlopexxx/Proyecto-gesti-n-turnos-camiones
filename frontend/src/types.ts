@@ -126,3 +126,13 @@ export interface DocumentoRemito {
   subido_por: number | null
   creado_en: string
 }
+
+export interface EventoHistorial {
+  id: number
+  remito_id: number
+  usuario_id: number | null
+  estado_anterior: EstadoRemito | null
+  estado_nuevo: EstadoRemito
+  detalle: string | null
+  creado_en: string
+}
