@@ -136,3 +136,17 @@ export interface EventoHistorial {
   detalle: string | null
   creado_en: string
 }
+
+export type TipoMovimiento = 'entrada' | 'salida'
+
+export interface Movimiento {
+  id: number
+  remito_id: number | null
+  producto_id: number
+  deposito_id: number
+  tipo: TipoMovimiento
+  cantidad: number
+  fecha: string
+  usuario_id: number | null
+  motivo: string | null
+}

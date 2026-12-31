@@ -1,5 +1,15 @@
+const FORMATO_FECHA = new Intl.DateTimeFormat('es-AR', {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hourCycle: 'h23',
+})
+
 export function formatearFecha(texto: string | null) {
-  return texto ? new Date(texto).toLocaleString('es-AR') : '-'
+  return texto ? FORMATO_FECHA.format(new Date(texto)) : '-'
 }
 
 export function formatearTamano(bytes: number): string {
