@@ -76,3 +76,23 @@ export interface SalidaNueva {
 export function crearSalida(salida: SalidaNueva) {
   return apiJson<Remito>('/remitos/salida', salida)
 }
+
+export interface ItemEntradaNuevo {
+  producto_id: number
+  cantidad: number
+  unidad: string
+  numero_lote: string
+}
+
+export interface EntradaNueva {
+  numero_remito: string
+  patente: string
+  chofer_dni: string
+  chofer_nombre: string
+  chofer_telefono?: string
+  items: ItemEntradaNuevo[]
+}
+
+export function crearEntrada(entrada: EntradaNueva) {
+  return apiJson<Remito>('/remitos/entrada', entrada)
+}

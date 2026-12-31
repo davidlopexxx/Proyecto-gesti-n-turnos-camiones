@@ -5,9 +5,22 @@ import { listarRemitos } from '../api/remitos'
 import EstadoBadge from '../components/EstadoBadge'
 import { formatearFecha } from '../formato'
 import { useAuth } from '../store/auth'
+import type { Rol } from '../types'
+
+const ACCION_NUEVO: Partial<Record<Rol, { ruta: string; texto: string }>> = {
+  deposito_expedicion: {
+    ruta: '/remitos/nueva-salida',
+    texto: 'Nuevo remito de salida',
+  },
+  guardia: {
+    ruta: '/remitos/nueva-entrada',
+    texto: 'Registrar llegada de camión',
+  },
+}
 
 export default function RemitosPage() {
   const rol = useAuth((estado) => estado.usuario?.rol)
+  const accion = rol ? ACCION_NUEVO[rol] : undefined
   const { data, isPending, isError, error } = useQuery({
     queryKey: ['remitos'],
     queryFn: () => listarRemitos(),
@@ -34,12 +47,12 @@ export default function RemitosPage() {
             ({data.total})
           </span>
         </h1>
-        {rol === 'deposito_expedicion' && (
+                {accion && (
           <Link
-            to="/remitos/nueva-salida"
+            to={accion.ruta}
             className="rounded bg-blue-700 px-4 py-2 text-sm text-white"
           >
-            Nuevo remito de salida
+            {accion.texto}
           </Link>
         )}
       </div>

@@ -6,6 +6,7 @@ import { listarDepositos, listarProductos } from '../api/catalogos'
 import { crearSalida } from '../api/remitos'
 import Campo from '../components/Campo'
 import { ESTILO_CAMPO } from '../estilos'
+import { useLineas } from '../hooks/useLineas'
 import { useAuth } from '../store/auth'
 
 interface LineaForm {
@@ -26,7 +27,7 @@ export default function NuevaSalidaPage() {
   const [patente, setPatente] = useState('')
   const [choferDni, setChoferDni] = useState('')
   const [choferNombre, setChoferNombre] = useState('')
-  const [lineas, setLineas] = useState<LineaForm[]>([LINEA_VACIA])
+  const { lineas, cambiar, agregar, quitar } = useLineas(LINEA_VACIA)
 
   const depositos = useQuery({
     queryKey: ['depositos', 'expedicion'],
@@ -60,14 +61,6 @@ export default function NuevaSalidaPage() {
     choferDni.trim() !== '' &&
     choferNombre.trim() !== '' &&
     lineas.every((linea) => linea.productoId !== '' && Number(linea.cantidad) > 0)
-
-  function cambiarLinea(indice: number, cambios: Partial<LineaForm>) {
-    setLineas(lineas.map((linea, i) => (i === indice ? { ...linea, ...cambios } : linea)))
-  }
-
-  function quitarLinea(indice: number) {
-    setLineas(lineas.filter((_, i) => i !== indice))
-  }
 
     function enviar(evento: SubmitEvent<HTMLFormElement>) {
     evento.preventDefault()
@@ -141,7 +134,7 @@ export default function NuevaSalidaPage() {
               <Campo etiqueta="Producto">
                 <select
                   value={linea.productoId}
-                  onChange={(e) => cambiarLinea(indice, { productoId: e.target.value })}
+                  onChange={(e) => cambiar(indice, { productoId: e.target.value })}
                   className={ESTILO_CAMPO}
                 >
                   <option value="">Elegí un producto</option>
@@ -159,7 +152,7 @@ export default function NuevaSalidaPage() {
                   type="number"
                   min={1}
                   value={linea.cantidad}
-                  onChange={(e) => cambiarLinea(indice, { cantidad: e.target.value })}
+                  onChange={(e) => cambiar(indice, { cantidad: e.target.value })}
                   className={ESTILO_CAMPO}
                 />
               </Campo>
@@ -167,7 +160,7 @@ export default function NuevaSalidaPage() {
             {lineas.length > 1 && (
               <button
                 type="button"
-                onClick={() => quitarLinea(indice)}
+                onClick={() => quitar(indice)}
                 className="rounded border border-slate-300 px-3 py-2 text-sm text-slate-600"
               >
                 Quitar
@@ -177,7 +170,7 @@ export default function NuevaSalidaPage() {
         ))}
         <button
           type="button"
-          onClick={() => setLineas([...lineas, LINEA_VACIA])}
+            onClick={agregar}
           className="text-sm text-blue-700 hover:underline"
         >
           + Agregar otro producto
