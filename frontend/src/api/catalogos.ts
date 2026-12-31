@@ -1,4 +1,4 @@
-import type { Deposito, Producto, TipoDeposito } from '../types'
+import type { Deposito, Producto, Proveedor, TipoDeposito } from '../types'
 import { apiFetch } from './client'
 
 export function listarDepositos(tipo?: TipoDeposito) {
@@ -8,4 +8,8 @@ export function listarDepositos(tipo?: TipoDeposito) {
 
 export function listarProductos() {
   return apiFetch<Producto[]>('/productos')
+}
+
+export function listarProveedores() {
+  return apiFetch<Proveedor[]>('/proveedores')
 }

@@ -150,3 +150,23 @@ export interface Movimiento {
   usuario_id: number | null
   motivo: string | null
 }
+
+export interface Proveedor {
+  id: number
+  nombre: string
+  cuit: string
+}
+
+export type EstadoTurno = 'pendiente' | 'confirmado' | 'cancelado'
+
+export interface Turno {
+  id: number
+  fecha_estimada: string
+  producto_id: number
+  proveedor_id: number | null
+  creado_por: number
+  estado: EstadoTurno
+  creado_en: string
+  producto: Producto | null
+  proveedor: Proveedor | null
+}

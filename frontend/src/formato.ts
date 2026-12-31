@@ -18,3 +18,8 @@ export function formatearTamano(bytes: number): string {
   }
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
+
+export function formatearDia(texto: string) {
+  const [anio, mes, dia] = texto.split('-')
+  return `${dia}/${mes}/${anio}`
+}
